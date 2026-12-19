@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Browser</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #302064, transparent 40%),
+    linear-gradient(135deg, #080b19, #10182b);
+  padding: 25px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 70px auto;
+  text-align: center;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a8b1cf;
+  margin-bottom: 40px;
+}
+
+.search-box {
+  display: flex;
+  background: white;
+  padding: 7px;
+  border-radius: 18px;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 16px;
+  background: transparent;
+}
+
+button {
+  border: none;
+  border-radius: 13px;
+  padding: 13px 23px;
+  background: linear-gradient(135deg, #7650ff, #08a9d8);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+.card {
+  background: rgba(30, 24, 65, 0.9);
+  border: 1px solid #493078;
+  border-radius: 22px;
+  padding: 35px 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #292052;
+}
+
+.icon {
+  font-size: 42px;
+}
+
+.card h2 {
+  font-size: 20px;
+}
+
+.card p {
+  color: #a8b1cf;
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 50px;
+  color: #75809d;
+  font-size: 12px;
+}
+
+@media(max-width: 500px) {
+  .logo {
+    font-size: 32px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    margin-top: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">🌐 My Browser</div>
+
+  <p class="subtitle">
+    検索も翻訳も、ここから。
+  </p>
+
+  <form class="search-box"
+    action="https://www.google.com/search"
+    method="GET"
+    target="_blank">
+
+    <input
+      type="search"
+      name="q"
+      placeholder="Googleで検索..."
+      required>
+
+    <button type="submit">検索</button>
+
+  </form>
+
+  <div class="cards">
+
+    <div class="card" onclick="openGoogle()">
+      <div class="icon">🔎</div>
+      <h2>Google検索</h2>
+      <p>ウェブを検索</p>
+    </div>
+
+    <div class="card" onclick="openTranslate()">
+      <div class="icon">🌍</div>
+      <h2>Google翻訳</h2>
+      <p>文章を翻訳</p>
+    </div>
+
+  </div>
+
+  <footer>
+    My Browser | Personal Dashboard
+  </footer>
+
+</div>
+
+<script>
+
+function openGoogle() {
+  window.open(
+    "https://www.google.com/",
+    "_blank",
+    "noopener"
+  );
+}
+
+function openTranslate() {
+  window.open(
+    "https://translate.google.com/",
+    "_blank",
+    "noopener"
+  );
+}
+
+</script>
+
+</body>
+</html>
